@@ -1173,7 +1173,7 @@ func (m *model) thumbCmds() tea.Cmd {
 	for index := start; index < end && index < len(m.entries); index++ {
 		entry := m.entries[index]
 		switch entry.Kind {
-		case "folder", "image", "video", "pdf":
+		case "image", "video", "pdf":
 		default:
 			continue
 		}

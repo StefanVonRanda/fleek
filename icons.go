@@ -71,10 +71,6 @@ func styleFor(entry Entry) kindStyle {
 	return style
 }
 
-func tileColor(style kindStyle) RGB {
-	return blend(hexRGB("#1e1e2a"), style.color, 0.13)
-}
-
 func placeIcon(name string) string {
 	switch strings.ToLower(strings.TrimSpace(name)) {
 	case "home":

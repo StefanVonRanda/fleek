@@ -4,7 +4,7 @@
 #   fleek --config path/to/config.toml
 #
 # Environment variables override the matching settings:
-#   FLEEK_PROTOCOL, FLEEK_CACHE_DIR, FLEEK_FONT, FLEEK_CONFIG
+#   FLEEK_PROTOCOL, FLEEK_CACHE_DIR, FLEEK_CONFIG
 
 [theme]
 background = "#1e1e2e"

@@ -49,7 +49,7 @@ All screenshots are half-block captures from the current build.
 ## Features
 
 - 3:2 thumbnails for images, videos and PDFs
-- Nerd Font folder tiles and file-type icons
+- Large font-independent folder and file-type tiles
 - Places sidebar with mounted filesystems and free space
 - Right-click a folder to add it to the sidebar, or remove it again
 - Multi-select with shift/ctrl-click, shift+arrows or `ctrl+a`
@@ -220,7 +220,6 @@ The same menu removes bookmarks you added.
 | --- | --- |
 | `FLEEK_PROTOCOL` | `tgp` or `halfblock` |
 | `FLEEK_CACHE_DIR` | thumbnail cache root (default: `~/.cache/fleek`) |
-| `FLEEK_FONT` | path to a Nerd Font used to render large folder glyphs |
 | `FLEEK_CONFIG` | alternative config file path |
 
 Thumbnails and preview images are cached under `~/.cache/fleek/thumbs`. The cache

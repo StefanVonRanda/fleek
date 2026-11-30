@@ -502,7 +502,10 @@ func (m *model) drawCard(canvas *Canvas, x, y, width, index int) {
 	}
 	canvas.fillRect(imageX, y+1, imageWidth, imageHeight, fill)
 
-	thumb := m.thumbs[entry.Path]
+	var thumb *Thumb
+	if entry.Kind != "folder" {
+		thumb = m.thumbs[entry.Path]
+	}
 	if thumb != nil && (thumb.ModTime != entry.ModTime.UnixNano() || thumb.Size != entry.Size) {
 		thumb = nil
 	}
@@ -546,21 +549,7 @@ func (m *model) drawCard(canvas *Canvas, x, y, width, index int) {
 		}
 	}
 	if !drawImage {
-		if entry.Kind == "folder" {
-			drawFolderGlyph(canvas, imageX, y+1, imageWidth, imageHeight, fill)
-		} else {
-			style := styleFor(entry)
-			background := tileColor(style)
-			canvas.fillRect(imageX, y+1, imageWidth, imageHeight, background)
-			iconRow := y + 2
-			labelRow := y + 4
-			if imageHeight < 7 {
-				iconRow = y + 1
-				labelRow = y + 2
-			}
-			canvas.centerText(imageX, iconRow, imageWidth, style.icon, style.color, background)
-			canvas.centerText(imageX, labelRow, imageWidth, style.label, colMuted, background)
-		}
+		drawTileArt(canvas, imageX, y+1, imageWidth, imageHeight, entry, fill)
 	}
 
 	canvas.fillRect(x+1, y+height-2, width-2, 1, labelBG)
@@ -756,10 +745,4 @@ func (m *model) drawHelp(canvas *Canvas) {
 		hint = "↑↓ scroll   ·   esc close"
 	}
 	canvas.centerText(x+2, footerY, panelWidth-4, hint, colFaint, colPanel)
-}
-
-func drawFolderGlyph(canvas *Canvas, x, y, width, height int, fill RGB) {
-	background := blend(fill, colAccent, 0.10)
-	canvas.fillRect(x, y, width, height, background)
-	canvas.centerText(x, y+height/2, width, iconFolder, colAccent, background)
 }

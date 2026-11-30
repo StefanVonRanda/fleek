@@ -141,8 +141,6 @@ func imageColor(value color.Color) RGB {
 
 func generateThumb(entry Entry) (image.Image, error) {
 	switch entry.Kind {
-	case "folder":
-		return fontFolderTile()
 	case "image":
 		if entry.Ext == "svg" {
 			return nil, fmt.Errorf("svg preview unsupported")
